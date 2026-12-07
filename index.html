@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#110206" />
+  <title>حبيبة — Let Love Live Long</title>
+
+  <!-- Refined Editorial & Arabic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Deep Crimson & Velvet Ambient Backdrop -->
+  <div class="velvet-stage" aria-hidden="true">
+    <div class="velvet-glow velvet-glow--top"></div>
+    <div class="velvet-glow velvet-glow--left"></div>
+    <div class="velvet-glow velvet-glow--right"></div>
+    <div class="velvet-vignette"></div>
+  </div>
+
+  <!-- Ambient Silk & Velvet Dust Canvas -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Persistent Audio Element (Strictly looped 10s -> 50s in script.js) -->
+  <audio id="bgMusic" src="./song.mp3" preload="auto"></audio>
+
+  <!-- =========================================================
+       0. INTRODUCTORY BLOOMING DIGITAL ROSE SEQUENCE
+  ========================================================== -->
+  <section id="introScreen" class="intro-screen" aria-label="المشهد الافتتاحي">
+    <div id="roseStage" class="rose-stage" role="button" tabindex="0" aria-label="تفتح الوردة والانتقال إلى البوابة">
+      <div class="rose-aura" aria-hidden="true"></div>
+      <div class="rose-ripple" aria-hidden="true"></div>
+
+      <svg class="digital-rose" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="petalOuterGrad" cx="50%" cy="32%" r="70%">
+            <stop offset="0%" stop-color="#c9184a" />
+            <stop offset="52%" stop-color="#7a0b2b" />
+            <stop offset="100%" stop-color="#2e0310" />
+          </radialGradient>
+          <radialGradient id="petalMidGrad" cx="50%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#e33666" />
+            <stop offset="55%" stop-color="#9e1038" />
+            <stop offset="100%" stop-color="#420517" />
+          </radialGradient>
+          <radialGradient id="petalInnerGrad" cx="50%" cy="25%" r="75%">
+            <stop offset="0%" stop-color="#f2849e" />
+            <stop offset="48%" stop-color="#c9184a" />
+            <stop offset="100%" stop-color="#5c0820" />
+          </radialGradient>
+          <radialGradient id="coreBudGrad" cx="46%" cy="38%" r="65%">
+            <stop offset="0%" stop-color="#f7d1d8" />
+            <stop offset="42%" stop-color="#d92658" />
+            <stop offset="100%" stop-color="#690924" />
+          </radialGradient>
+          <linearGradient id="stemGrad" x1="130" y1="145" x2="130" y2="264" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4a1c26" />
+            <stop offset="100%" stop-color="#1b060b" />
+          </linearGradient>
+          <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#591929" />
+            <stop offset="100%" stop-color="#24070f" />
+          </linearGradient>
+          <filter id="velvetSoftGlow" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Stem & Subtle Leaves -->
+        <g class="rose-stem-group">
+          <path d="M130 144C129 182 132 222 130 262" stroke="url(#stemGrad)" stroke-width="3.2" stroke-linecap="round" />
+          <path class="rose-leaf rose-leaf--left" d="M130 206C110 198 92 204 82 216C98 220 116 218 130 206Z" fill="url(#leafGrad)" stroke="rgba(232,196,202,0.28)" stroke-width="0.9" />
+          <path class="rose-leaf rose-leaf--right" d="M130 192C150 182 168 188 178 200C162 205 144 203 130 192Z" fill="url(#leafGrad)" stroke="rgba(232,196,202,0.28)" stroke-width="0.9" />
+        </g>
+
+        <!-- Rose Blossom Centered at (130, 118) -->
+        <g class="rose-blossom" filter="url(#velvetSoftGlow)">
+          <!-- Layer 1: Outer Guard Petals -->
+          <g class="petal-layer petal-layer--outer">
+            <g class="petal-pivot" style="--start-rot: 0deg; --end-rot: 0deg; --delay: 0.15s;">
+              <path d="M130 120C95 112 72 78 86 48C101 34 118 42 130 58C142 42 159 34 174 48C188 78 165 112 130 120Z" fill="url(#petalOuterGrad)" stroke="rgba(232,196,202,0.34)" stroke-width="1" />
+            </g>
+            <g class="petal-pivot" style="--start-rot: 48deg; --end-rot: 72deg; --delay: 0.28s;">
+              <path d="M130 120C96 112 74 80 88 50C102 36 119 44 130 58C141 44 158 36 172 50C186 80 164 112 130 120Z" fill="url(#petalOuterGrad)" stroke="rgba(232,196,202,0.34)" stroke-width="1" />
+            </g>
+            <g class="petal-pivot" style="--start-rot: 112deg; --end-rot: 144deg; --delay: 0.40s;">
+              <path d="M130 120C96 112 74 80 88 50C102 36 119 44 130 58C141 44 158 36 172 50C186 80 164 112 130 120Z" fill="url(#petalOuterGrad)" stroke="rgba(232,196,202,0.34)" stroke-width="1" />
+            </g>
+            <g class="petal-pivot" style="--start-rot: -112deg; --end-rot: -144deg; --delay: 0.48s;">
+              <path d="M130 120C96 112 74 80 88 50C102 36 119 44 130 58C141 44 158 36 172 50C186 80 164 112 130 120Z" fill="url(#petalOuterGrad)" stroke="rgba(232,196,202,0.34)" stroke-width="1" />
+            </g>
+            <g class="petal-pivot" style="--start-rot: -48deg; --end-rot: -72deg; --delay: 0.34s;">
+              <path d="M130 120C96 112 74 80 88 50C102 36 119 44 130 58C141 44 158 36 172 50C186 80 164 112 130 120Z" fill="url(#petalOuterGrad)" stroke="rgba(232,196,202,0.34)" stroke-width="1" />
+            </g>
+          </g>
+
+          <!-- Layer 2: Mid Sculpted Petals -->
+          <g class="petal-layer petal-layer--mid">
+            <g class="petal-pivot" style="--start-rot: 20deg; --end-rot: 36deg; --delay: 0.72s;">
+              <path d="M130 122C102 115 88 86 98 60C110 48 122 54 130 66C138 54 150 48 162 60C172 86 158 115 130 122Z" fill="url(#petalMidGrad)" stroke="rgba(232,196,202,0.42)" stroke-width="1" />
+            </g>
+            <g class="petal-pivot" style="--start-rot: 85deg; --end-rot: 108deg; --delay: 0.84s;">
+              <path d="M130 122C102 115 88 86 98 60C110 48 122 54 130 66C138 54 150 48 162 60C172 86 158 115 130 122Z" fill="url(#petalMidGrad)" stroke="rgba(232,196,202,0.42)" stroke-width="1" />
+            </g>
+            <g class="petal-pivot" style="--start-rot: 155deg; --end-rot: 180deg; --delay: 0.96s;">
+              <path d="M130 122C102 115 88 86 98 60C110 48 122 54 130 66C138 54 150 48 162 60C172 86 158 115 130 122Z" fill="url(#petalMidGrad)" stroke="rgba(232,196,202,0.42)" stroke-width="1" />
+            </g>
+            <g class="petal-pivot" style="--start-rot: -85deg; --end-rot: -108deg; --delay: 0.90s;">
+              <path d="M130 122C102 115 88 86 98 60C110 48 122 54 130 66C138 54 150 48 162 60C172 86 158 115 130 122Z" fill="url(#petalMidGrad)" stroke="rgba(232,196,202,0.42)" stroke-width="1" />
+            </g>
+            <g class="petal-pivot" style="--start-rot: -20deg; --end-rot: -36deg; --delay: 0.78s;">
+              <path d="M130 122C102 115 88 86 98 60C110 48 122 54 130 66C138 54 150 48 162 60C172 86 158 115 130 122Z" fill="url(#petalMidGrad)" stroke="rgba(232,196,202,0.42)" stroke-width="1" />
+            </g>
+          </g>
+
+          <!-- Layer 3: Inner Cupped Petals -->
+          <g class="petal-layer petal-layer--inner">
+            <g class="petal-pivot" style="--start-rot: 0deg; --end-rot: 0deg; --delay: 1.25s;">
+              <path d="M130 122C110 116 102 94 110 74C118 65 125 69 130 77C135 69 142 65 150 74C158 94 150 116 130 122Z" fill="url(#petalInnerGrad)" stroke="rgba(249,239,241,0.48)" stroke-width="0.95" />
+            </g>
+            <g class="petal-pivot" style="--start-rot: 65deg; --end-rot: 90deg; --delay: 1.38s;">
+              <path d="M130 122C110 116 102 94 110 74C118 65 125 69 130 77C135 69 142 65 150 74C158 94 150 116 130 122Z" fill="url(#petalInnerGrad)" stroke="rgba(249,239,241,0.48)" stroke-width="0.95" />
+            </g>
+            <g class="petal-pivot" style="--start-rot: -65deg; --end-rot: -90deg; --delay: 1.44s;">
+              <path d="M130 122C110 116 102 94 110 74C118 65 125 69 130 77C135 69 142 65 150 74C158 94 150 116 130 122Z" fill="url(#petalInnerGrad)" stroke="rgba(249,239,241,0.48)" stroke-width="0.95" />
+            </g>
+            <g class="petal-pivot" style="--start-rot: 160deg; --end-rot: 180deg; --delay: 1.52s;">
+              <path d="M130 122C110 116 102 94 110 74C118 65 125 69 130 77C135 69 142 65 150 74C158 94 150 116 130 122Z" fill="url(#petalInnerGrad)" stroke="rgba(249,239,241,0.48)" stroke-width="0.95" />
+            </g>
+          </g>
+
+          <!-- Layer 4: Luminous Center Spiral -->
+          <g class="rose-core">
+            <circle cx="130" cy="112" r="15" fill="url(#coreBudGrad)" stroke="rgba(249,239,241,0.58)" stroke-width="0.9" />
+            <path
+              d="M130 104C135 104 139 108 139 112C139 117 134 121 129 121C123 121 119 116 119 111C119 105 124 100 131 100"
+              stroke="rgba(249,239,241,0.75)"
+              stroke-width="1.25"
+              stroke-linecap="round"
+            />
+          </g>
+        </g>
+      </svg>
+
+      <p class="intro-caption">حبيبة — حُب</p>
+      <p class="intro-sub">with best wishes</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       1. SECRET KEY GATE SCREEN
+  ========================================================== -->
+  <section id="gateScreen" class="gate-screen is-waiting" aria-label="بوابة المفتاح السري" aria-hidden="true">
+    <div class="gate-halo" aria-hidden="true"></div>
+
+    <div id="gateCard" class="glass-panel gate-card">
+      <div class="monogram-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="29" stroke="rgba(232, 196, 202, 0.45)" stroke-width="1" />
+          <circle cx="32" cy="32" r="23" stroke="rgba(201, 24, 74, 0.45)" stroke-width="0.8" />
+          <path d="M32 14L35.5 28.5L50 32L35.5 35.5L32 50L28.5 35.5L14 32L28.5 28.5L32 14Z" fill="rgba(232, 196, 202, 0.22)" stroke="rgba(232, 196, 202, 0.72)" stroke-width="1" />
+        </svg>
+      </div>
+
+      <p class="gate-kicker">إلى حبيبة — حُب</p>
+      <h1 class="gate-title">made with love</h1>
+      <p class="gate-subtitle">
+        أدخلي المفتاح السري للمتابعة
+      </p>
+
+      <form id="unlockForm" class="gate-form" novalidate>
+        <label for="secretKeyInput" class="sr-only">المفتاح السري</label>
+        <div class="input-frame">
+          <input
+            id="secretKeyInput"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            placeholder="المفتاح السري"
+            aria-describedby="gateHint"
+          />
+        </div>
+
+        <p id="gateHint" class="gate-hint" role="alert" aria-live="polite"></p>
+
+        <button type="submit" class="btn-velvet btn-unlock">
+          دخول
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. MAIN TRIBUTE EXPERIENCE
+  ========================================================== -->
+  <main id="mainTribute" class="main-tribute hidden" aria-hidden="true">
+    <!-- Subtle Floating Music Toggle -->
+    <button
+      id="musicToggleBtn"
+      class="music-toggle"
+      type="button"
+      aria-label="تشغيل أو إيقاف الموسيقى"
+      aria-pressed="true"
+    >
+      <span class="music-bars" aria-hidden="true">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </span>
+      <span id="musicStatusText" class="music-label">الموسيقى قيد التشغيل</span>
+    </button>
+
+    <div class="tribute-container">
+      <!-- TYPOGRAPHIC HEADER -->
+      <header class="tribute-header reveal">
+        <p class="tribute-dedication">
+          إلى <span class="dedication-name">حبيبة</span> <span class="dedication-sep" aria-hidden="true">·</span> <span class="dedication-nick">حُب</span>
+        </p>
+
+        <h1 class="statement-title" dir="ltr" lang="en">
+          Let Love Live Long
+        </h1>
+
+        <div class="editorial-rule" aria-hidden="true">
+          <span class="rule-line"></span>
+          <span class="rule-diamond"></span>
+          <span class="rule-line"></span>
+        </div>
+      </header>
+
+      <!-- HEARTFELT WISHES SECTION -->
+      <section class="wishes-section reveal" aria-labelledby="wishesLabel">
+        <div class="glass-panel wishes-card">
+          <span id="wishesLabel" class="section-eyebrow">  من القلب للقلب</span>
+          <blockquote class="wishes-quote">
+            يا رب دايماً مبسوطة وفي أحسن حال، ربنا يوفقك ويكرمك في كل خطوة، وتفضلي دايماً أحسن واحدة في الدنيا
+          </blockquote>
+          <p class="wishes-signoff">
+            كل سنة وأنتِ طيبة وبخير  ونجاح يا حُب
+          </p>
+        </div>
+      </section>
+
+      <!-- LIVE RELATIONSHIP COUNTER -->
+      <section class="counter-section reveal" aria-labelledby="counterCaption">
+        <div class="glass-panel counter-card">
+          <p id="counterCaption" class="counter-caption">من 2016...</p>
+
+          <div id="relationshipCounter" class="counter-grid" aria-live="off">
+            <div class="counter-cell">
+              <span id="cntYears" class="counter-value">0</span>
+              <span class="counter-unit">سنة</span>
+            </div>
+            <div class="counter-cell">
+              <span id="cntMonths" class="counter-value">0</span>
+              <span class="counter-unit">شهر</span>
+            </div>
+            <div class="counter-cell">
+              <span id="cntDays" class="counter-value">0</span>
+              <span class="counter-unit">يوم</span>
+            </div>
+            <div class="counter-cell">
+              <span id="cntHours" class="counter-value">00</span>
+              <span class="counter-unit">ساعة</span>
+            </div>
+            <div class="counter-cell">
+              <span id="cntMinutes" class="counter-value">00</span>
+              <span class="counter-unit">دقيقة</span>
+            </div>
+            <div class="counter-cell counter-cell--accent">
+              <span id="cntSeconds" class="counter-value">00</span>
+              <span class="counter-unit">ثانية</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="tribute-footer reveal">
+        <p>حبيبة — حُب</p>
+      </footer>
+    </div>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
